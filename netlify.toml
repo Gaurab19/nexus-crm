@@ -5,3 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Runs the server part of Next.js. Netlify adds this by itself only for some sites, and without it every page is a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
