@@ -1,0 +1,7 @@
+# Deploys the app with a Netlify Database. See "Put it online" in README.md.
+[build]
+  command = "pnpm db:migrate && pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"

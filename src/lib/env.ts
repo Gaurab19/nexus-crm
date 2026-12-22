@@ -9,11 +9,14 @@ const envSchema = z.object({
   /** Any SMTP service. Development falls back to the local Mailpit inbox. */
   SMTP_URL: z.url({ protocol: /^smtps?$/ }).optional(),
   MAIL_FROM: z.string().default("Nexus CRM <no-reply@nexus.localhost>"),
+  /** The header in which a host reports the visitor's real address. Used to limit sign-in attempts. */
+  CLIENT_IP_HEADER: z.string().default("x-forwarded-for"),
   /** Only for automated tests, which sign up many users from one address. */
   AUTH_RATE_LIMIT: z.enum(["on", "off"]).default("on"),
 });
 
-const parsed = envSchema.safeParse(process.env);
+// Netlify sets NETLIFY_DB_URL for the database it creates.
+const parsed = envSchema.safeParse({ ...process.env, DATABASE_URL: process.env.DATABASE_URL ?? process.env.NETLIFY_DB_URL });
 
 if (!parsed.success) {
   // Report names and reasons only. Values may be secrets.

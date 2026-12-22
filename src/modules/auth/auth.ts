@@ -42,6 +42,7 @@ export const auth = betterAuth({
   },
   advanced: {
     database: { generateId: "uuid" },
+    ipAddress: { ipAddressHeaders: [env.CLIENT_IP_HEADER] },
   },
   telemetry: { enabled: false },
 });
