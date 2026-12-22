@@ -4,10 +4,13 @@ import { env } from "@/lib/env";
 
 export type Email = { to: string; subject: string; text: string; html: string };
 
+const url = env.SMTP_URL ?? (env.NODE_ENV === "production" ? undefined : "smtp://localhost:1025");
+/** False on a site without an email service. Screens use it to avoid promising a message that never comes. */
+export const emailEnabled = url !== undefined;
+
 let transport: Transporter | undefined;
 
 function getTransport() {
-  const url = env.SMTP_URL ?? (env.NODE_ENV === "production" ? undefined : "smtp://localhost:1025");
   if (!url) throw new Error("SMTP_URL is not set, so email can't be sent.");
   transport ??= createTransport(url, { from: env.MAIL_FROM });
   return transport;

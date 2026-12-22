@@ -3,6 +3,7 @@ import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { betterAuth } from "better-auth";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
+import { inBackground } from "@/lib/background";
 import { env } from "@/lib/env";
 import { trySendEmail } from "@/lib/email/send";
 import { resetPasswordEmail, verifyEmail } from "@/lib/email/templates";
@@ -25,13 +26,13 @@ export const auth = betterAuth({
     revokeSessionsOnPasswordReset: true,
     sendResetPassword: async ({ user, url }) => {
       // Not awaited: a slower answer for known addresses would reveal who has an account.
-      void trySendEmail(resetPasswordEmail(user.email, url));
+      inBackground(() => trySendEmail(resetPasswordEmail(user.email, url)));
     },
   },
   emailVerification: {
     sendOnSignUp: true,
     sendVerificationEmail: async ({ user, url }) => {
-      void trySendEmail(verifyEmail(user.email, url));
+      inBackground(() => trySendEmail(verifyEmail(user.email, url)));
     },
   },
   rateLimit: {

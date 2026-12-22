@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { db, type Transaction } from "@/db";
 import { env } from "@/lib/env";
-import { sendEmail } from "@/lib/email/send";
+import { emailEnabled, sendEmail } from "@/lib/email/send";
 import { invitationEmail } from "@/lib/email/templates";
 import { AppError, ConflictError, ForbiddenError, NotFoundError } from "@/lib/errors";
 import type { CurrentUser } from "@/modules/auth/session";
@@ -36,6 +36,8 @@ export async function inviteMember(context: WorkspaceContext, inviter: CurrentUs
   if (!existing && pending.length >= MAX_PENDING) {
     throw new ConflictError(`You have ${MAX_PENDING} open invitations. Cancel some before sending more.`);
   }
+
+  if (!emailEnabled) throw new ConflictError("This site isn't set up to send email yet, so it can't send invitations.");
 
   const token = randomBytes(32).toString("base64url");
   const invitation = await repository.replaceInvitation({

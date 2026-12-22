@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Avatar, linkClass, PageHeader, Panel } from "@/components/page";
 import { linkButton } from "@/components/link-button";
 import { formatDate } from "@/lib/format";
+import { emailEnabled } from "@/lib/email/send";
 import { formatTotals, type Total } from "@/lib/money";
 import { ActivityFeed } from "@/modules/activities/components/activity-feed";
 import { listActivities } from "@/modules/activities/service";
@@ -70,7 +71,7 @@ export default async function DashboardPage({ params }: PageProps<"/w/[slug]">) 
 
   return (
     <>
-      {!user.emailVerified && <VerifyEmailBanner email={user.email} />}
+      {emailEnabled && !user.emailVerified && <VerifyEmailBanner email={user.email} />}
       <PageHeader
         title={context.organization.name}
         description="What's moving, and what needs you next."

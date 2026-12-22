@@ -6,5 +6,5 @@ export const outbox: Email[] = [];
 
 vi.mock("@/lib/email/send", () => {
   const send = async (email: Email) => void outbox.push(email);
-  return { sendEmail: send, trySendEmail: send };
+  return { emailEnabled: true, sendEmail: send, trySendEmail: send };
 });
