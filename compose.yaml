@@ -1,0 +1,29 @@
+# Local development only. The credentials here are not secrets: the port is
+# bound to loopback, so nothing outside this machine can reach the database.
+name: nexus-crm
+services:
+  postgres:
+    image: postgres:18-alpine
+    ports:
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_PASSWORD: nexus
+      POSTGRES_DB: nexus_dev
+    volumes:
+      # Postgres 18+ keeps data in a versioned subfolder, so mount the parent.
+      - postgres_data:/var/lib/postgresql
+      - ./docker/init-databases.sql:/docker-entrypoint-initdb.d/10-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexus -d nexus_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  # Catches every email the app sends, so nothing reaches a real person. Read it at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+volumes:
+  postgres_data:

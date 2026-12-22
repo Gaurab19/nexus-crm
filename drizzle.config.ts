@@ -1,0 +1,16 @@
+import { existsSync } from "node:fs";
+import { defineConfig } from "drizzle-kit";
+
+// Variables that are already set win over .env, so CI and tests can override them.
+if (existsSync(".env")) process.loadEnvFile(".env");
+
+const url = process.env.DATABASE_URL;
+if (!url) throw new Error("DATABASE_URL is not set. Run `pnpm setup:env`.");
+
+export default defineConfig({
+  dialect: "postgresql",
+  schema: "./src/db/schema/index.ts",
+  out: "./drizzle",
+  casing: "snake_case",
+  dbCredentials: { url },
+});
