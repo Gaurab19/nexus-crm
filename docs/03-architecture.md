@@ -158,6 +158,14 @@ idempotency key comes from the import's ID and the row number, so sending the sa
 Export is limited to owners and admins, because it takes the whole customer list out at once. That slows down a careless or departing member. It
 doesn't stop someone from copying what they can read.
 
+### ADR-14. Netlify for the demo
+
+The app needs a server and PostgreSQL 18, because its IDs come from `uuidv7()`. Netlify offers both in one free account. Migrations run before the build,
+so a failed one stops the deploy and the old version stays online. The old version also keeps running for a moment against the new tables, so a migration
+must not remove anything the old version still uses. Emails sent after the response go through Next.js `after`, because a serverless host may
+stop once it has answered. On the free plan the server is in Ohio, which adds delay for visitors in Nepal. Only `netlify.toml` and one header setting
+are specific to Netlify, so moving elsewhere stays easy.
+
 ## Known security gaps
 
 | Gap | Consequence | Planned |
@@ -165,5 +173,5 @@ doesn't stop someone from copying what they can read.
 | Email confirmation is optional | An unconfirmed account can be used. It can't gain access to a workspace, because joining needs the emailed link | Decide before launch |
 | Sign-up reveals registered emails | Account enumeration | Decide with the row above |
 | Email needs an SMTP service | Without `SMTP_URL`, production can't send invitations or resets | M8 |
-| Rate limiting trusts `X-Forwarded-For` | A client can evade it unless a trusted proxy sets the header | M8 |
+| Rate limiting trusts the header named in `CLIENT_IP_HEADER` | A client can evade it on a host that doesn't set that header itself. Checked on Netlify: a faked address is ignored | Check again on any new host |
 | No row-level security | See ADR-2 | Decide before real customer data |

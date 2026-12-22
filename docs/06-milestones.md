@@ -12,7 +12,7 @@ Each milestone is a working slice: schema, service, API, interface and tests.
 | M6 | Tasks and activity timeline ✅, reminders ⬜ | Reminders are sent once | Background jobs, time zones |
 | M7 | Global search ✅, measured on large data ⬜ | Query plans reviewed on a large seeded dataset | Full-text and trigram search, `EXPLAIN` |
 | **M9 ✅** | Phone rule, call log, lost reasons, CSV import and export, reports | A repeated import adds nothing; exports hold one workspace only | Parsing untrusted files, aggregate queries |
-| M8 | Deployment | Reproducible deploy with backups, logs and alerts | Docker, CI/CD, monitoring |
+| M8 | Deployment ✅, backups, logs and alerts ⬜ | Reproducible deploy with backups, logs and alerts | Docker, CI/CD, monitoring |
 
 ## Required scenarios
 

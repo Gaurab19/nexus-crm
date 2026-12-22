@@ -89,4 +89,4 @@ both stop working.
 - Calls, meetings and emails are logged by hand. The app doesn't listen to calls or read mail.
 - Reports cover one currency at a time and don't convert. Their months follow UTC.
 - "Overdue" uses the date in UTC, so around midnight it can differ from your calendar.
-- Email goes only to the local inbox until an SMTP service is set.
+- Email goes only to the local inbox until an SMTP service is set. The live demo sends none.

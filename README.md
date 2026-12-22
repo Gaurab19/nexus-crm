@@ -2,6 +2,9 @@
 
 A CRM for small sales teams: one shared place for customers, deals and follow-ups. Each business gets its own private workspace.
 
+**[Open the live demo →](https://nexus-crm-gaurab19.netlify.app)**  Create an account and a workspace, then choose **Add sample records**. Please don't enter real customer
+data. The demo can't send email yet, so invitations and password resets are off. The first page can take a few seconds.
+
 Built with Next.js, TypeScript and PostgreSQL, one working slice at a time, to learn backend engineering.
 
 ![The dashboard: open pipeline, deals won this month, next tasks and new contacts](docs/images/dashboard.png)
@@ -61,7 +64,7 @@ Emails never leave your computer. Read them at http://localhost:8025.
 | --- | --- |
 | ![Deals board](docs/images/deals.png) | ![Reports](docs/images/reports.png) |
 
-**Not built yet:** task reminders, real email delivery and deployment. See the [milestones](docs/06-milestones.md).
+**Not built yet:** task reminders, and email on the live demo. See the [milestones](docs/06-milestones.md).
 The [guide](docs/07-guide.md) explains how to try every part.
 
 ## If something goes wrong
@@ -87,6 +90,23 @@ The setup writes these to `.env`, which Git ignores.
 | `BETTER_AUTH_SECRET` | Protects sign-in sessions. Random, at least 32 characters, never shared |
 | `SMTP_URL` | Optional. A real email service. Without it, development uses the local inbox |
 | `MAIL_FROM` | Optional. The sender's name and address |
+| `CLIENT_IP_HEADER` | Optional. The header in which your host puts the visitor's address, used to limit sign-in attempts |
+
+## Put it online
+
+The demo runs on [Netlify](https://www.netlify.com), with a Netlify Database. To run your own on its free plan:
+
+```bash
+npx netlify-cli login
+npx netlify-cli sites:create --name your-name
+npx netlify-cli env:set BETTER_AUTH_URL https://your-name.netlify.app
+npx netlify-cli env:set CLIENT_IP_HEADER x-nf-client-connection-ip
+npx netlify-cli env:set BETTER_AUTH_SECRET "$(openssl rand -base64 48)" --secret --context production
+npx netlify-cli deploy --remote --prod
+```
+
+The first deploy creates the database, and every deploy updates it. Run the last command again to publish new changes: pushing to GitHub
+doesn't. For email, set `SMTP_URL` and `MAIL_FROM` the same way and deploy again.
 
 ## For developers
 
